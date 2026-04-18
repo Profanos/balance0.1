@@ -1,0 +1,122 @@
+# Archived 2026-04-18
+---
+Date: 2026-04-18
+Task: T01 — Initialize Vite + Phaser 3 + TypeScript project
+Done: Created package.json, vite.config.ts, tsconfig.json, index.html, and src/main.ts; npm run dev started without errors and the browser opened to a blank page.
+Next: T02 — Create folder structure and empty files
+Confidence: med
+Note: None.
+---
+Date: 2026-04-18
+Task: T02 — Create folder structure and empty files
+Done: Created all folders and empty .ts stub files matching GAME_CONTEXT.md exactly.
+Next: T03 — Populate constants.ts
+Confidence: med
+Note: None.
+---
+Date: 2026-04-18
+Task: T03 — Populate constants.ts
+Done: All tunable values from GDD §4, §5, §6, §8 defined as named exports; file compiles with no TypeScript errors.
+Next: T04 — Populate src/data/items.ts with v1 dataset
+Confidence: med
+Note: None.
+---
+Date: 2026-04-18
+Task: T04 — Populate src/data/items.ts with v1 dataset
+Done: Item interface defined; 26 items populated with all 5 fields each; file compiles clean.
+Next: T05 — main.ts: Phaser config and scene registration
+Confidence: med
+Note: None.
+---
+Date: 2026-04-18
+Task: T05 — main.ts: Phaser config and scene registration
+Done: All four scenes registered with correct keys; 720x1280 portrait config; dark background; game boots to blank dark screen without console errors.
+Next: T06 — StartScene.ts: title and start prompt
+Confidence: med
+Note: None.
+---
+Date: 2026-04-18
+Task: T06 — StartScene.ts: title and start prompt
+Done: Title and blinking prompt displayed; Space or tap transitions to GameScene with level 1.
+Next: T07 — FunFactScene.ts: fun fact display
+Confidence: med
+Note: None.
+---
+Date: 2026-04-18
+Task: T07 — FunFactScene.ts: fun fact display
+Done: Fun fact and level number received as scene data; panda format displayed; routes to next GameScene or WinScene after level 3.
+Next: T08 — WinScene.ts: all levels complete
+Confidence: med
+Note: None.
+---
+Date: 2026-04-18
+Task: T08 — WinScene.ts: all levels complete
+Done: Win message displayed; Space or tap returns to StartScene.
+Next: T09 — Scale.ts: visual structure and pivot
+Confidence: med
+Note: None.
+---
+Date: 2026-04-18
+Task: T09 — Scale.ts: visual structure and pivot
+Done: Built Scale class with base, pivot, arm, and two pans; arm rotates correctly around pivot; all dimensions from constants.ts; test tilt confirmed visually and removed.
+Next: T10 — Pan.ts: item placement zones and torque contribution
+Confidence: med
+Note: None.
+
+# Archived 2026-04-18
+---
+Date: 2026-04-18
+Task: T15 — GameScene.ts: level loading and initial state
+Done: Level loads from LEVELS[]. Pre-placed item placed on scale with weight revealed. Hand cards rendered with dynamic spacing. Scale locked on load. Created src/data/levels.ts with 3 hand-designed levels. Verified via debug log: correct pre-placed item, correct hand, all 4 cards placeable.
+Next: T16 — GameScene.ts: first placement unlocks physics
+Confidence: high
+Note: Renamed private field from `scale` to `balanceScale` to avoid collision with Phaser's Scene.scale (ScaleManager).
+---
+Date: 2026-04-18
+Task: T16 — GameScene.ts: first placement unlocks physics
+Done: Added EVENT_CARD_PLACED to Card.ts, emitted in placeOnPan(). GameScene listens once and calls balanceScale.unlock(). Verified: scale static before first drop, tilts immediately after. Double SCALE_UNLOCKED log is cosmetic (Scale.unlock() also logs via debugLogger).
+Next: T17 — GameScene.ts: fall detection → immediate restart
+Confidence: high
+Note: None.
+---
+Date: 2026-04-18
+Task: T10 — Pan.ts: item placement zones and torque contribution
+Done: Pan tracks placed items and xOffsets; computeTorque() returns correct values at different positions; verified via console log.
+Next: T11 — Scale.ts: live tilt, wobble, and fall detection
+Confidence: med
+Note: None.
+---
+Date: 2026-04-18
+Task: T11 — Scale.ts: live tilt, wobble, and fall detection
+Done: Scale tilts live from net torque, wobbles near balance, slides items past threshold, emits itemFell event; all verified in browser.
+Next: T12 — Card.ts: in-hand display and drag start
+Confidence: med
+Note: None.
+---
+Date: 2026-04-18
+Task: T12 — Card.ts: in-hand display and drag start
+Done: Card renders in hand form (bg, illustration placeholder, name, description, ???); transforms to green ellipse object form above CARD_TRANSFORM_ZONE_Y; reverts on drag back. Verified visually in browser via temp GameScene smoke test (removed after confirm).
+Next: T13 — Card.ts: drop on pan and weight reveal
+Confidence: high
+Note: None.
+---
+Date: 2026-04-18
+Task: T13 — Card.ts: drop on pan and weight reveal
+Done: Drop detection via pan hit test (±SCALE_PAN_WIDTH/2 x, ±60px y). On hit: item placed on pan, weight label appears below pan on arm, card locked in object form, dragging disabled. Miss: card snaps back to hand. Verified visually in browser.
+Next: T14 — Card.ts: drag momentum by weight
+Confidence: high
+Note: None.
+---
+Date: 2026-04-18
+Task: T14 — Card.ts: drag momentum by weight
+Done: Per-frame lerp toward pointer; lerpFactor = 1/(1 + weightKg * CARD_DRAG_MOMENTUM_SCALE) normalized by delta. Bowling ball (6kg) visibly sluggish vs Feather (0.003kg) instant. Verified subjectively in browser.
+Next: T15 — GameScene.ts: level loading and initial state
+Confidence: high
+Note: None.
+---
+Date: 2026-04-18
+Task: T17 — GameScene.ts: fall detection → immediate restart
+Done: Added this.scene.restart({ level: this.currentLevel }) inside the existing EVENT_ITEM_FELL handler. Level restarts instantly, no screen, level number preserved. Verified by Fra.
+Next: T18 — GameScene.ts: win detection → FunFactScene
+Confidence: high
+Note: None.

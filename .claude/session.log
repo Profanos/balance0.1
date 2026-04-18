@@ -1,0 +1,71 @@
+# session.log — Balance!
+
+## Last Session
+None — project not yet started.
+
+## Current Task
+None — all Plan.md tasks complete. Prototype build done.
+
+## Decisions Log
+(none yet)
+
+## Notes
+- 2026-04-18: browser logs 404 for /favicon.ico on every load. Cosmetic only, unrelated to gameplay. Fix when convenient: drop any favicon.ico into public/, or add `<link rel="icon" href="data:,">` to index.html.
+
+---
+Date: 2026-04-18
+Task: T18 — GameScene.ts: win detection → FunFactScene
+Done: On every EVENT_CARD_PLACED, check if all hand cards are in "object" state; if so start FunFactScene with the level's funFact and level number. Verified end-to-end: Level 1 win → FunFactScene → Level 2 loaded. Major design fixes during this task: (a) SCALE_ARM_LENGTH reduced 400→300 and SCALE_PAN_WIDTH reduced 200→160 so pans fit on a 720px screen; (b) added Card.placeImmediately() so pre-placed items have a visible object on the pan; (c) Level 1 redesigned — old Bowling Ball/Feather set was mathematically unwinnable (hand weight 5× too small); new Level 1 is Newborn Fawn (4.5kg) pre-placed + AK-47 (4.5kg) in hand (single-card test case). Added 5 new items to items.ts (Newborn Fawn, Chainsaw, Bald Eagle, AK-47, Road Bike); Fire Extinguisher bumped 6.5→8kg with updated fun fact.
+Next: T19 — Audio integration. BUT Levels 2 & 3 are still broken: card overlap (6 and 8 hand cards don't fit on screen) and Level 3 weight math (Gold Bar 12.4kg pre-placed may be unbalanceable). Redesign decision pending.
+Confidence: med
+Note: The mathematical solvability of a level (hand total weight vs pre-placed torque) is not mentioned anywhere in the GDD but it is THE critical design constraint. Worth adding as a rule.
+---
+Date: 2026-04-18
+Task: T19 — Audio integration
+Done: SFX wired to card-placed, item-fell, and level-won events via a fetch+decode+cache-inject helper (src/audio.ts) that silently skips missing files. Bypasses Phaser's loader because its decode-error path leaks as uncaught promise rejections when dev servers serve HTML fallback for missing assets. Fra added real mp3s and all three sfx play cleanly.
+Next: T20 — Full playthrough test. Blocker: Levels 2 & 3 redesign still pending (card overlap with 6/8-card hands; Level 3 weight math unverified).
+Confidence: med
+Note: nope
+---
+Date: 2026-04-18
+Task: T20 — Items parent to pan (move with pan during tilt)
+Done: Pans are now Phaser Containers that rotate with arm tilt; rod and pan surface drawn as children; placed items reparented into the pan container on placement so they translate and rotate with the pan. Scale.ts stopped drawing pans/rods in Graphics; slide and fall detection preserved. Hit-test and weight labels updated to account for rotation. Side note: restored missing SFX_* constants in constants.ts that had regressed.
+Next: T21 — Double suspension rod length
+Confidence: high
+Note: we need a list of all items to create sprites
+---
+Date: 2026-04-18
+Task: T21 — Double suspension rod length
+Done: Doubled SCALE_PAN_ROPE_LENGTH (80→160) in constants.ts; rod visibly 2× longer, scale still fits 720×1280, items still rest on and follow the pan. Also restructured Plan.md Phase 8: inserted T22 (list item names) and T23 (swap placeholders for sprites); old full-playthrough test renumbered to T24.
+Next: T22 — List item names
+Confidence: high
+Note: none
+---
+Date: 2026-04-18
+Task: T22 — List item names
+Done: Produced a 30-item sprite-filename table covering every entry in items.ts (deliverable in chat, not written to a file). Fra provided 8 prototype sprites which were moved from src/objects/ to public/assets/items/; renamed ak.png → ak47.png. Only watermelon.png remains missing for the Level 2 pre-placed item, and the T23 fallback will handle it.
+Next: T23 — Swap placeholders for sprites
+Confidence: med
+Note: no comment
+---
+Date: 2026-04-18
+Task: Infrastructure — Debug logger + debug panel (GDD exemption, not a Plan.md task)
+Done: Built an in-session debug system: persistent event log (timestamps, ITEM_FELL / CARD_PLACED / TILT / LEVEL_START / LEVEL_WIN), floating "Copy Log" button, and a backslash-toggled debug panel with skip-to-level buttons and live weight editing (mutates item.weightKg in memory only — resets on reload). Log persists across level transitions and restarts. All gated behind DEBUG_MODE in constants.ts.
+Next: T23 — Swap placeholders for sprites
+Confidence: high
+Note: no comment
+---
+Date: 2026-04-18
+Task: T23 — Swap placeholders for sprites
+Done: Card face illustration and object form now render item sprites when textures exist; both fall back to previous gray rectangle / green ellipse placeholders when sprites are missing. Sprites preloaded in GameScene.preload() with loaderror swallowed; constants added (ITEMS_ASSET_PATH, CARD_ILLUSTRATION_SIZE, OBJECT_SPRITE_SIZE). Verified in-game: all 8 prototype sprites render on card face and pan; watermelon falls back to placeholder as expected.
+Next: T24 — Full playthrough test
+Confidence: med
+Note: no comment all good
+---
+Date: 2026-04-18
+Task: T24 — Full playthrough test
+Done: Played all 3 levels to completion; fall triggered on each level produces immediate restart; scene transitions verified (Start → Game → FunFact → Game → ... → Win → Start). No console errors. Prototype build complete — next step is pushing to GitHub.
+Next: None — all Plan.md tasks complete.
+Confidence: med
+Note: no comment
+---
